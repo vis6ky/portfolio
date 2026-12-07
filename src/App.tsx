@@ -3,6 +3,7 @@ import { useWindowSize } from "react-use";
 import ReactConfetti from "react-confetti";
 import Sidebar from "./components/Sidebar";
 import Page from "./components/Page";
+import { resolveAssetUrl } from "./utils/assetUrl";
 
 // 1. Define distinct data branch structures
 interface ProfileData {
@@ -26,6 +27,8 @@ interface PortfolioDataSchema {
     education?: any[];
     services?: any[];
     certificates?: any[];
+    certifications?: any[];
+    domain?: any[];
   };
   contactInfo?: {
     email: string;
@@ -42,7 +45,7 @@ const App = () => {
   useEffect(() => {
     const controller = new AbortController();
 
-    fetch(`${import.meta.env.BASE_URL}data.json`, { signal: controller.signal })
+    fetch(resolveAssetUrl("data.json"), { signal: controller.signal })
       .then((response) => {
         if (!response.ok) throw new Error(`HTTP error: ${response.status}`);
         return response.json();

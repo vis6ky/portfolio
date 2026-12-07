@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { MutableRefObject, useState } from "react";
 import { twMerge } from "tailwind-merge";
+import { resolveAssetUrl } from "../../utils/assetUrl";
 
 interface Props {
     containerRef: MutableRefObject<HTMLDivElement | null>;
@@ -54,7 +55,7 @@ const DraggableCard = ({
           "drag-elements absolute",
           className
         )}
-        src={src}
+        src={resolveAssetUrl(src)}
         alt={alt}
         title={alt}
         drag

@@ -5,6 +5,7 @@ import {
   useMotionValue,
   useSpring,
 } from "framer-motion";
+import { resolveAssetUrl } from "../../utils/assetUrl";
 
 const ROTATION_RANGE = 32.5;
 const HALF_ROTATION_RANGE = 32.5 / 2;
@@ -77,7 +78,7 @@ const TiltCard = (props: any) => {
         style={{
           transform: "translateZ(75px)",
           transformStyle: "preserve-3d",
-          backgroundImage: `url(${props.data.img})`,
+          backgroundImage: props.data?.img ? `url(${resolveAssetUrl(props.data.img)})` : undefined,
           backgroundSize: "100% 100%",
         }}
         className="absolute inset-4 grid rounded-xl shadow-lg"

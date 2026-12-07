@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import { resolveAssetUrl } from '../../utils/assetUrl';
 
 interface ProtectedCoverImageProps {
   src: string;
@@ -14,17 +15,21 @@ const ProtectedCoverImage: React.FC<ProtectedCoverImageProps> = ({
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
+    let isMounted = true;
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
+    const resolvedSrc = resolveAssetUrl(src);
+    if (!resolvedSrc) return;
+
     const img = new Image();
 
-    img.src = src;
-    img.onload = () => {
+    const draw = () => {
+      if (!isMounted || !canvas) return;
       const parent = canvas.parentElement;
-      if (!parent) return;
+      if (!parent || !img.width || !img.height) return;
 
       // Match canvas internal resolution to its displayed size
       const rect = parent.getBoundingClientRect();
@@ -42,6 +47,18 @@ const ProtectedCoverImage: React.FC<ProtectedCoverImageProps> = ({
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       ctx.drawImage(img, x, y, img.width * scale, img.height * scale);
     };
+
+    img.onload = draw;
+    img.src = resolvedSrc;
+    if (img.complete && img.naturalWidth !== 0) {
+      draw();
+    }
+
+    window.addEventListener('resize', draw);
+    return () => {
+      isMounted = false;
+      window.removeEventListener('resize', draw);
+    };
   }, [src]);
 
   return (
@@ -51,7 +68,7 @@ const ProtectedCoverImage: React.FC<ProtectedCoverImageProps> = ({
       className={`absolute inset-0 overflow-hidden select-none ${className}`}
       style={{ WebkitTouchCallout: 'none' }}
     >
-      {/* Canvas with your exact Tailwind transition & hover zoom */}
+      {/* Canvas with Tailwind transition & hover zoom */}
       <canvas
         ref={canvasRef}
         aria-label={alt}

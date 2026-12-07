@@ -1,5 +1,6 @@
 import React, { useRef, useMemo } from 'react';
 import DraggableCard from './animations/drag';
+import { resolveImageUrl } from '../utils/assetUrl';
 
 interface ISkill {
     label: string;
@@ -28,7 +29,7 @@ const Home: React.FC<HomeProps> = ({ data }) => {
             const row = Math.floor(index / cols);
             const col = index % cols;
 
-            // 🌟 THE OVERFLOW FIX: Restricting the max-boundaries so icons stay safely within the sandbox grid limits
+            // Restricting max-boundaries so icons stay safely within the sandbox grid limits
             const baseLeft = 6 + col * 18; 
             const baseTop = 8 + row * 20;  
 
@@ -41,7 +42,7 @@ const Home: React.FC<HomeProps> = ({ data }) => {
             const finalLeft = Math.min(Math.max(baseLeft + randomShiftX, 5), 86);
             const finalTop = Math.min(Math.max(baseTop + randomShiftY, 5), 84);
 
-            const localSrc = `images/${skill.image.replace(/^\/+/, '')}`;
+            const localSrc = resolveImageUrl(skill.image);
             return {
                 name: skill.label,
                 src: localSrc,
@@ -53,10 +54,9 @@ const Home: React.FC<HomeProps> = ({ data }) => {
     }, [skillSet]);
 
     return (
-        /* 🌟 Prevent overflow explicitly at the parent container edge layout root */
+        /* Prevent overflow explicitly at the parent container edge layout root */
         <div className="w-full mx-auto px-4 overflow-hidden">
             
-            {/* 🌟 THE ONE-LINER FIX: Re-engineered layout grid forced via whitespace-nowrap and items-center */}
             <div className="mb-14 flex flex-col lg:flex-row lg:items-center justify-between border-b border-slate-100 pb-5 gap-4 w-full overflow-hidden select-none">
                 <div className="flex flex-row items-center gap-3 flex-wrap md:flex-nowrap w-full lg:w-auto">
                     <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 leading-none whitespace-nowrap">
@@ -77,7 +77,7 @@ const Home: React.FC<HomeProps> = ({ data }) => {
                 className="relative w-full overflow-hidden select-none bg-transparent max-w-full" 
                 style={{ minHeight: "68vh" }}
             >
-                {/* 🌟 WATERMARK SIZE CORRECTION: Reduced text-size scaling parameters to lock bounds elegantly */}
+                {/* WATERMARK: Reduced text-size scaling parameters to lock bounds elegantly */}
                 <div className="absolute inset-0 flex items-center justify-center pointer-events-none mountaineer-layer z-0 select-none opacity-[0.05] max-w-full overflow-hidden">
                     <h2 className="text-center text-[8vw] font-black tracking-tighter text-slate-900 uppercase whitespace-nowrap">
                         Technical Skills
@@ -90,7 +90,7 @@ const Home: React.FC<HomeProps> = ({ data }) => {
                         <DraggableCard
                             key={index}
                             containerRef={containerRef}
-                            src={logo.src.startsWith('http') ? logo.src : `${import.meta.env.BASE_URL}${logo.src.replace(/^\/+/, '')}`}
+                            src={logo.src}
                             alt={`${logo.name} Logo`}
                             rotate={logo.rotate}
                             top={logo.top}

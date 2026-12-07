@@ -1,5 +1,6 @@
 import React, { useEffect } from "react";
 import { motion, useMotionValue, useTransform, useAnimationControls } from "framer-motion";
+import { resolveAssetUrl } from "../../utils/assetUrl";
 
 type Card = {
     id: number;
@@ -84,7 +85,7 @@ const SwipeCard: React.FC<SwipeCardProps> = ({ card, update }) => {
       >
         <div className="w-full h-full rounded-xl bg-slate-50 flex flex-col justify-between items-center overflow-hidden border border-slate-100/60 relative group">
           <img
-            src={card.url}
+            src={resolveAssetUrl(card.url)}
             alt={`${card.label} platform domain diagram`}
             className="w-full h-full object-cover select-none pointer-events-none transition-transform duration-500 group-hover:scale-[1.02]"
             loading="lazy"

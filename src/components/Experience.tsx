@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { resolveAssetUrl } from '../utils/assetUrl';
 
 interface IExperience {
     company: string;
@@ -80,7 +81,7 @@ const Experience: React.FC<ExperienceProps> = ({ data }) => {
                                     }`}>
                                         {job.img ? (
                                             <img 
-                                                src={job.img.startsWith('http') ? job.img : `/${job.img}`} 
+                                                src={resolveAssetUrl(job.img)} 
                                                 alt={job.company}
                                                 className="w-full h-full object-cover"
                                                 onError={(e) => {

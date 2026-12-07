@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { resolveAssetUrl } from "../utils/assetUrl";
 
 interface ContactProps {
   data?: {
@@ -45,7 +46,7 @@ const Contact: React.FC<ContactProps> = ({ data }) => {
     message: string;
   }) => {
     try {
-      const response = await fetch(`${import.meta.env.BASE_URL}api/contact`, {
+      const response = await fetch(resolveAssetUrl("api/contact"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

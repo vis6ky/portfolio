@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { resolveImageUrl } from "../utils/assetUrl";
 
 interface ProjectItem {
     title: string;
@@ -21,7 +22,7 @@ const Projects: React.FC<ProjectsProps> = ({ data }) => {
         new Set(projects.flatMap((project) => project.tag || []))
     );
 
-    // Default the starting highlighted navigation tab category filter
+    // Default starting highlighted navigation tab category filter
     const [activeTab, setActiveTab] = useState<string>(uniqueTags[0] || "");
     const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
     const [isDrawerOpen, setIsDrawerOpen] = useState<boolean>(false);
@@ -85,12 +86,12 @@ const Projects: React.FC<ProjectsProps> = ({ data }) => {
                         >
                             <div className="relative overflow-hidden aspect-video w-full border-b border-slate-200/60 bg-slate-100">
                                 <img 
-                                    src={project.image.startsWith('http') ? project.image : `${import.meta.env.BASE_URL}images/${project.image.replace(/^\/+/, '')}`} 
+                                    src={resolveImageUrl(project.image)} 
                                     alt={project.title} 
                                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 pointer-events-none"
                                     loading="lazy"
                                     onError={(e) => {
-                                        (e.target as HTMLImageElement).src = "https://unsplash.com";
+                                        (e.target as HTMLImageElement).style.opacity = '0.6';
                                     }}
                                 />
                                 {/* Modern overlay click indicator */}
@@ -113,7 +114,7 @@ const Projects: React.FC<ProjectsProps> = ({ data }) => {
                                 <div className="flex flex-wrap gap-1.5 mt-4 pt-3 border-t border-slate-100">
                                     {project.tag.map((t) => (
                                         <span key={t} className="text-xs font-semibold text-sky-600 bg-sky-50 border border-sky-100/60 px-2.5 py-0.5 rounded-md">
-                                            {t}
+                                             {t}
                                         </span>
                                     ))}
                                 </div>
@@ -123,7 +124,7 @@ const Projects: React.FC<ProjectsProps> = ({ data }) => {
                 })}
             </div>
 
-            {/* 🌟 THE FIXED POSITION DRAWER: Swapped 'absolute' to 'fixed' to lock view boundaries to the screen screen walls */}
+            {/* Fixed position drawer */}
             <div 
                 className={`fixed top-0 right-0 h-screen w-full sm:w-[460px] bg-white border-l border-slate-200 shadow-2xl z-50 flex flex-col transition-all duration-300 ease-out transform ${
                     isDrawerOpen && selectedProject ? "translate-x-0" : "translate-x-full"
@@ -147,7 +148,7 @@ const Projects: React.FC<ProjectsProps> = ({ data }) => {
                                 className="p-1.5 rounded-lg border border-slate-200 text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-all flex items-center justify-center flex-shrink-0"
                                 aria-label="Close case study drawer"
                             >
-                                <svg xmlns="http://w3.org" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className="w-4 h-4">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className="w-4 h-4">
                                     <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
                                 </svg>
                             </button>
@@ -157,10 +158,12 @@ const Projects: React.FC<ProjectsProps> = ({ data }) => {
                         <div className="flex-1 overflow-y-auto p-6 space-y-6 scrollbar-thin">
                             <div className="rounded-xl overflow-hidden border border-slate-200 shadow-inner bg-slate-100 aspect-video flex-shrink-0">
                                 <img 
-                                    src={selectedProject.image.startsWith('http') ? selectedProject.image : `${import.meta.env.BASE_URL}images/${selectedProject.image.replace(/^\/+/, '')}`} 
+                                    src={resolveImageUrl(selectedProject.image)} 
                                     alt={selectedProject.title} 
                                     className="w-full h-full object-cover"
-                                    onError={(e) => { (e.target as HTMLImageElement).src = "https://unsplash.com"; }}
+                                    onError={(e) => { 
+                                        (e.target as HTMLImageElement).style.opacity = '0.6';
+                                    }}
                                 />
                             </div>
 
@@ -179,6 +182,16 @@ const Projects: React.FC<ProjectsProps> = ({ data }) => {
                                 </div>
                             </div>
                         </div>
+
+                        {/* Drawer Actions Anchor Footer */}
+                        <div className="p-6 border-t border-slate-100 bg-slate-50/50 flex items-center gap-3">
+                            <button 
+                                onClick={() => setIsDrawerOpen(false)}
+                                className="w-full py-3 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs rounded-xl transition-all shadow-md active:scale-[0.99]"
+                            >
+                                Close Details
+                            </button>
+                        </div>
                     </div>
                 )}
             </div>
@@ -186,4 +199,4 @@ const Projects: React.FC<ProjectsProps> = ({ data }) => {
     );
 };
 
-export default Projects;    
+export default Projects;

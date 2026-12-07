@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import SwipeCard from './animations/swipe';
+import { resolveImageUrl } from '../utils/assetUrl';
 
 type Card = {
     id: number;
@@ -30,9 +31,7 @@ const About: React.FC<AboutProps> = ({ data }) => {
     const formatCardUrls = (rawCards: Card[]): Card[] => {
         return rawCards.map(card => ({
             ...card,
-            url: card.url.startsWith('http') 
-                ? card.url 
-                : `images/${card.url.replace(/^\/?(images\/)?/, '')}`
+            url: resolveImageUrl(card.url)
         }));
     };
 
@@ -45,7 +44,7 @@ const About: React.FC<AboutProps> = ({ data }) => {
         }
     }, [data?.domain]);
 
-    // 🌟 THE ALIGNMENT FIX: Cyclic array shift signature synced perfectly with the animation controls
+    // Cyclic array shift signature synced with animation controls
     const updateCardStack = () => {
         setCards((prevCards) => {
             if (prevCards.length === 0) return prevCards;
@@ -72,10 +71,10 @@ const About: React.FC<AboutProps> = ({ data }) => {
             <div className="relative flex justify-center items-center h-[460px] w-full bg-transparent overflow-visible my-16">
                 {cards.map((card, index) => (
                     <SwipeCard 
-                        key={card.id} // Retains immutable stable identification tracking bounds
+                        key={card.id} 
                         card={{
-                            id: index + 1, // Dynamically calculates active layers order layout (1 is front, 5 is back)
-                            url: card.url.startsWith('http') ? card.url : `${import.meta.env.BASE_URL}${card.url.replace(/^\/+/, '')}`,
+                            id: index + 1, 
+                            url: card.url,
                             label: card.label
                         }} 
                         update={updateCardStack} 

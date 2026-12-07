@@ -1,9 +1,11 @@
 import React, { useCallback, useLayoutEffect, useRef, useState } from "react";
+import { resolveAssetUrl } from "../utils/assetUrl";
 
 interface IEducation {
   degree: string;
   institution?: string;
   school?: string;
+  name?: string;
   period: string;
   location?: string;
   score?: string;
@@ -603,7 +605,7 @@ const buildTimelinePath = useCallback(() => {
             const isEven = index % 2 === 0;
 
             const targetInstitution =
-              edu.school || edu.institution || "Institution";
+              edu.school || edu.institution || edu.name || "Institution";
 
             return (
               <div
@@ -653,13 +655,16 @@ const buildTimelinePath = useCallback(() => {
                   >
                     {edu.img ? (
                       <img
-                        src={edu.img}
-                        alt="logo"
+                        src={resolveAssetUrl(edu.img)}
+                        alt={targetInstitution}
                         className="
                                                         w-full
                                                         h-full
                                                         object-contain
                                                     "
+                        onError={(e) => {
+                          (e.target as HTMLImageElement).style.display = 'none';
+                        }}
                       />
                     ) : (
                       <div

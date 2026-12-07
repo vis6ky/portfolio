@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import ProtectedCoverImage from "./animations/ProtectedCoverImage";
+import { resolveAssetUrl } from "../utils/assetUrl";
 
 interface ProfileData {
   name: string;
@@ -75,7 +76,7 @@ useEffect(() => {
     <aside className="w-64 h-screen sticky top-0 bg-[#f2f3f7] border-r border-slate-200/60 flex flex-col select-none flex-shrink-0 overflow-hidden">
       {/* TOP 50% - IMAGE SECTION */}
       <div className="h-1/2 w-full relative overflow-hidden group">
-        <ProtectedCoverImage src={`${import.meta.env.BASE_URL}me.jpeg`} alt={profile.name} />
+        <ProtectedCoverImage src={resolveAssetUrl("me.jpeg")} alt={profile.name} />
         {/* Gradient Overlay for Text Readability */}
         <div
           className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-transparent"
