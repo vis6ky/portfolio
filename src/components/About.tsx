@@ -30,9 +30,9 @@ const About: React.FC<AboutProps> = ({ data }) => {
     const formatCardUrls = (rawCards: Card[]): Card[] => {
         return rawCards.map(card => ({
             ...card,
-            url: card.url.startsWith('http') || card.url.startsWith('/') 
+            url: card.url.startsWith('http') 
                 ? card.url 
-                : `/images/${card.url}`
+                : `images/${card.url.replace(/^\/?(images\/)?/, '')}`
         }));
     };
 
@@ -75,7 +75,7 @@ const About: React.FC<AboutProps> = ({ data }) => {
                         key={card.id} // Retains immutable stable identification tracking bounds
                         card={{
                             id: index + 1, // Dynamically calculates active layers order layout (1 is front, 5 is back)
-                            url: `${import.meta.env.BASE_URL}${card.url}`,
+                            url: card.url.startsWith('http') ? card.url : `${import.meta.env.BASE_URL}${card.url.replace(/^\/+/, '')}`,
                             label: card.label
                         }} 
                         update={updateCardStack} 

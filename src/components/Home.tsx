@@ -41,7 +41,7 @@ const Home: React.FC<HomeProps> = ({ data }) => {
             const finalLeft = Math.min(Math.max(baseLeft + randomShiftX, 5), 86);
             const finalTop = Math.min(Math.max(baseTop + randomShiftY, 5), 84);
 
-            const localSrc = `/images/${skill.image}`;
+            const localSrc = `images/${skill.image.replace(/^\/+/, '')}`;
             return {
                 name: skill.label,
                 src: localSrc,
@@ -90,7 +90,7 @@ const Home: React.FC<HomeProps> = ({ data }) => {
                         <DraggableCard
                             key={index}
                             containerRef={containerRef}
-                            src={`${import.meta.env.BASE_URL}${logo.src}`}
+                            src={logo.src.startsWith('http') ? logo.src : `${import.meta.env.BASE_URL}${logo.src.replace(/^\/+/, '')}`}
                             alt={`${logo.name} Logo`}
                             rotate={logo.rotate}
                             top={logo.top}

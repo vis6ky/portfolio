@@ -1,0 +1,8 @@
+{
+  "name": "Vishal Sharaf Portfolio",
+  "description": "Personal portfolio website of Vishal Sharaf showcasing projects, skills, experience, and contact inquiries.",
+  "permissions": [],
+  "capabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
