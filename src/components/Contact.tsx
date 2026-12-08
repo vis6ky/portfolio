@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import { resolveAssetUrl } from "../utils/assetUrl";
 
 interface ContactProps {
   data?: {
@@ -46,7 +45,7 @@ const Contact: React.FC<ContactProps> = ({ data }) => {
     message: string;
   }) => {
     try {
-      const response = await fetch(resolveAssetUrl("api/contact"), {
+      const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -253,6 +252,18 @@ const Contact: React.FC<ContactProps> = ({ data }) => {
                 className="w-full bg-transparent border-b-2 border-slate-200 focus:border-sky-500 text-sm py-3 px-1 outline-none transition-colors duration-200 text-slate-800 font-medium placeholder-slate-400 resize-none leading-relaxed"
               />
             </div>
+
+            {statusMsg.text && (
+              <div
+                className={`p-3 rounded-xl text-xs font-semibold ${
+                  statusMsg.type === "success"
+                    ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
+                    : "bg-red-50 text-red-700 border border-red-200"
+                }`}
+              >
+                {statusMsg.text}
+              </div>
+            )}
 
             <button
               type="submit"
