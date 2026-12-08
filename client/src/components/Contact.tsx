@@ -56,7 +56,20 @@ const Contact: React.FC<ContactProps> = ({ data }) => {
         }),
       });
 
-      const result = await response.json();
+      const rawText = await response.text();
+      let result: { success?: boolean; id?: string; error?: string } = {};
+
+      if (rawText) {
+        try {
+          result = JSON.parse(rawText);
+        } catch {
+          throw new Error(
+            response.ok
+              ? "Received an unexpected response format from the server."
+              : `Contact service unavailable (HTTP ${response.status}).`
+          );
+        }
+      }
 
       if (response.ok && result.success) {
         setStatusMsg({

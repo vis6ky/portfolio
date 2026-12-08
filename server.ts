@@ -16,7 +16,7 @@ const projectRoot =
     ? path.resolve(__dirname, "..")
     : __dirname;
 
-const distDir = path.join(projectRoot, "dist");
+const distDir = path.join(projectRoot, "client", "dist");
 const apiDir = path.join(__dirname, "api");
 
 async function mountApiEndpoints(app: express.Express): Promise<void> {
@@ -61,6 +61,14 @@ async function startServer(): Promise<void> {
     res.status(404).json({ error: "API endpoint not found." });
   });
 
+  // Ensure all /api/* middleware errors (e.g. malformed JSON) return JSON rather than HTML
+  app.use("/api", (err: any, _req: Request, res: Response, _next: NextFunction) => {
+    const status = err?.status || err?.statusCode || 500;
+    res.status(status).json({
+      error: status === 400 ? "Invalid JSON request payload." : "Internal Server Error",
+    });
+  });
+
   if (isProduction) {
     // Serve static files built by Vite in dist/
     app.use(express.static(distDir));
@@ -75,8 +83,11 @@ async function startServer(): Promise<void> {
     });
   } else {
     // Mount Vite dev middleware attached to the HTTP server so WS uses the same port (no 24678 fallback)
+    const clientDir = path.join(projectRoot, "client");
     const { createServer: createViteServer } = await import("vite");
     const vite = await createViteServer({
+      root: clientDir,
+      configFile: path.join(clientDir, "vite.config.ts"),
       server: {
         middlewareMode: true,
         hmr: { server: httpServer },

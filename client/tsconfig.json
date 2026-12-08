@@ -24,6 +24,6 @@
   },
   "include": [
     "src",
-    "postcss.config.js"
+    "vite-env.d.ts"
   ]
 }
