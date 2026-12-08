@@ -16,7 +16,7 @@ const projectRoot =
     ? path.resolve(__dirname, "..")
     : __dirname;
 
-const distDir = path.join(projectRoot, "client", "dist");
+const distDir = path.join(process.cwd(), "client", "dist");
 const apiDir = path.join(__dirname, "api");
 
 async function mountApiEndpoints(app: express.Express): Promise<void> {
