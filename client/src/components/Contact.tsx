@@ -7,10 +7,40 @@ interface ContactProps {
       location: string;
       phone: string;
     };
+    contactContent?: {
+      badge?: string;
+      title?: string;
+      description?: string;
+      emailLabel?: string;
+      locationLabel?: string;
+      phoneLabel?: string;
+      namePlaceholder?: string;
+      emailPlaceholder?: string;
+      subjectPlaceholder?: string;
+      messagePlaceholder?: string;
+      submitButton?: string;
+      submittingButton?: string;
+      successMessage?: string;
+    };
   };
 }
 
 const Contact: React.FC<ContactProps> = ({ data }) => {
+  const content = data?.contactContent;
+  const badgeText = content?.badge || "Inquiries";
+  const titleText = content?.title || "Get in Touch";
+  const descriptionText = content?.description || "Feel free to reach out for collaborations or project inquiries.";
+  const emailLabel = content?.emailLabel || "Email Address";
+  const locationLabel = content?.locationLabel || "Location Base";
+  const phoneLabel = content?.phoneLabel || "Mobile Hub";
+  const namePlaceholder = content?.namePlaceholder || "Your Name";
+  const emailPlaceholder = content?.emailPlaceholder || "Your Email";
+  const subjectPlaceholder = content?.subjectPlaceholder || "Subject";
+  const messagePlaceholder = content?.messagePlaceholder || "Message";
+  const submitButtonText = content?.submitButton || "Send Message";
+  const submittingButtonText = content?.submittingButton || "Dispatching Message...";
+  const successMessageText = content?.successMessage || "Message delivered directly to Vishal's inbox! 🎉";
+
   // Graceful data fallbacks matching your nested object schemas
   const info = data?.contactInfo || {
     email: "vis6ky@gmail.com",
@@ -74,7 +104,7 @@ const Contact: React.FC<ContactProps> = ({ data }) => {
       if (response.ok && result.success) {
         setStatusMsg({
           type: "success",
-          text: "Message delivered directly to Vishal's inbox! 🎉",
+          text: successMessageText,
         });
         // Empty out fields upon successful confirmation
         setFormData({ name: "", email: "", subject: "", message: "" });
@@ -94,13 +124,13 @@ const Contact: React.FC<ContactProps> = ({ data }) => {
       {/* Header Identity Block Area */}
       <div className="title mb-12">
         <span className="text-xs font-bold uppercase tracking-widest text-sky-500">
-          Inquiries
+          {badgeText}
         </span>
         <h1 className="text-4xl font-extrabold tracking-tight text-slate-900 mt-1">
-          Get in Touch
+          {titleText}
         </h1>
         <p className="text-sm text-slate-500 font-medium mt-1.5">
-          Feel free to reach out for collaborations or project inquiries.
+          {descriptionText}
         </p>
       </div>
 
@@ -128,7 +158,7 @@ const Contact: React.FC<ContactProps> = ({ data }) => {
             </div>
             <div className="min-w-0 flex-1">
               <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                Email Address
+                {emailLabel}
               </span>
               <p className="text-sm font-semibold text-slate-800 mt-0.5 truncate">
                 <a
@@ -166,7 +196,7 @@ const Contact: React.FC<ContactProps> = ({ data }) => {
             </div>
             <div className="min-w-0 flex-1">
               <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                Location Base
+                {locationLabel}
               </span>
               <p className="text-sm font-semibold text-slate-700 mt-0.5 truncate">
                 {info.location}
@@ -194,7 +224,7 @@ const Contact: React.FC<ContactProps> = ({ data }) => {
             </div>
             <div className="min-w-0 flex-1">
               <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                Mobile Hub
+                {phoneLabel}
               </span>
               <p className="text-sm font-semibold text-slate-700 mt-0.5 truncate">
                 <a
@@ -218,7 +248,7 @@ const Contact: React.FC<ContactProps> = ({ data }) => {
               <input
                 type="text"
                 required
-                placeholder="Your Name"
+                placeholder={namePlaceholder}
                 value={formData.name}
                 onChange={(e) =>
                   setFormData({ ...formData, name: e.target.value })
@@ -231,7 +261,7 @@ const Contact: React.FC<ContactProps> = ({ data }) => {
               <input
                 type="email"
                 required
-                placeholder="Your Email"
+                placeholder={emailPlaceholder}
                 value={formData.email}
                 onChange={(e) =>
                   setFormData({ ...formData, email: e.target.value })
@@ -244,7 +274,7 @@ const Contact: React.FC<ContactProps> = ({ data }) => {
               <input
                 type="text"
                 required
-                placeholder="Subject"
+                placeholder={subjectPlaceholder}
                 value={formData.subject}
                 onChange={(e) =>
                   setFormData({ ...formData, subject: e.target.value })
@@ -257,7 +287,7 @@ const Contact: React.FC<ContactProps> = ({ data }) => {
               <textarea
                 required
                 rows={4}
-                placeholder="Message"
+                placeholder={messagePlaceholder}
                 value={formData.message}
                 onChange={(e) =>
                   setFormData({ ...formData, message: e.target.value })
@@ -283,7 +313,7 @@ const Contact: React.FC<ContactProps> = ({ data }) => {
               disabled={isSubmitting}
               className="w-full mt-4 bg-sky-500 hover:bg-sky-600 disabled:bg-slate-300 text-white font-bold text-sm py-3.5 px-4 rounded-xl transition-all duration-200 shadow-md shadow-sky-500/10 active:scale-[0.995] disabled:cursor-not-allowed"
             >
-              {isSubmitting ? "Dispatching Message..." : "Send Message"}
+              {isSubmitting ? submittingButtonText : submitButtonText}
             </button>
           </form>
         </div>

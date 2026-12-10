@@ -12,16 +12,51 @@ interface NavigationItem {
   label: string;
 }
 
-interface SidebarProps {
-  profile: ProfileData;
-  navigation: NavigationItem[];
+interface SocialLink {
+  platform: string;
+  url: string;
+  icon: string;
 }
 
-const Sidebar: React.FC<SidebarProps> = ({ profile, navigation }) => {
+interface SidebarProps {
+  profile: ProfileData & { avatar?: string; [key: string]: any };
+  navigation: NavigationItem[];
+  sidebarData?: {
+    avatar?: string;
+    socialLinks?: SocialLink[];
+    copyright?: string;
+  };
+}
+
+const Sidebar: React.FC<SidebarProps> = ({ profile, navigation, sidebarData }) => {
   const [activeSection, setActiveSection] = useState<string>(() => {
     const hash = window.location.hash.replace("#", "").trim();
     return hash || "home";
   });
+
+  const avatar = sidebarData?.avatar || profile.avatar || "me.jpeg";
+  const defaultSocialLinks: SocialLink[] = [
+    {
+      platform: "LinkedIn",
+      url: "https://www.linkedin.com/in/vis6ky",
+      icon: "fa-brands fa-linkedin-in",
+    },
+    {
+      platform: "GitHub",
+      url: "https://github.com/vis6ky",
+      icon: "fa-brands fa-github",
+    },
+    {
+      platform: "Instagram",
+      url: "https://www.instagram.com/vis6ky",
+      icon: "fa-brands fa-instagram",
+    },
+  ];
+  const socialLinks = sidebarData?.socialLinks && sidebarData.socialLinks.length > 0
+    ? sidebarData.socialLinks
+    : defaultSocialLinks;
+
+  const copyrightText = sidebarData?.copyright || "All Rights Reserved";
 
 useEffect(() => {
   if (!navigation || navigation.length === 0) return;
@@ -76,7 +111,7 @@ useEffect(() => {
     <aside className="w-64 h-screen sticky top-0 bg-[#f2f3f7] border-r border-slate-200/60 flex flex-col select-none flex-shrink-0 overflow-hidden">
       {/* TOP 50% - IMAGE SECTION */}
       <div className="h-1/2 w-full relative overflow-hidden group">
-        <ProtectedCoverImage src={resolveAssetUrl("me.jpeg")} alt={profile.name} />
+        <ProtectedCoverImage src={resolveAssetUrl(avatar)} alt={profile.name} />
         {/* Gradient Overlay for Text Readability */}
         <div
           className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-transparent"
@@ -124,27 +159,21 @@ useEffect(() => {
         {/* Footer and Social Block */}
         <div className="flex flex-col gap-4">
           <div className="flex gap-3">
-            <a
-              href="https://www.linkedin.com/in/vis6ky"
-              className="text-slate-400 hover:text-sky-500 transition-colors"
-            >
-              <i className="fa-brands fa-linkedin-in"></i>
-            </a>
-            <a
-              href="https://github.com/vis6ky"
-              className="text-slate-400 hover:text-sky-500 transition-colors"
-            >
-              <i className="fa-brands fa-github"></i>
-            </a>
-            <a
-              href="https://www.instagram.com/vis6ky"
-              className="text-slate-400 hover:text-sky-500 transition-colors"
-            >
-              <i className="fa-brands fa-instagram"></i>
-            </a>
+            {socialLinks.map((social, idx) => (
+              <a
+                key={idx}
+                href={social.url}
+                target="_blank"
+                rel="noreferrer"
+                title={social.platform}
+                className="text-slate-400 hover:text-sky-500 transition-colors"
+              >
+                <i className={social.icon}></i>
+              </a>
+            ))}
           </div>
           <p className="text-[10px] text-slate-400 uppercase tracking-widest">
-            © {new Date().getFullYear()} All Rights Reserved
+            © {new Date().getFullYear()} {copyrightText}
           </p>
         </div>
       </div>

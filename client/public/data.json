@@ -2,7 +2,52 @@
   "profile": {
     "name": "Vishal Sharaf",
     "role": "Full Stack Developer",
+    "portfolioTitle": "Full Stack Developer Portfolio",
+    "avatar": "me.jpeg",
+    "experienceYears": "12+",
     "about": "Results-driven IT professional with over 11+ years of experience in software development, project management, and team leadership. Proven track record of delivering high-quality solutions on time and within budget. Strong expertise in Agile methodologies, cloud technologies, and AI-driven applications."
+  },
+  "header": {
+    "title": "Vishal Sharaf",
+    "role": "Full Stack Developer",
+    "portfolioLabel": "Portfolio",
+    "badges": [
+      {
+        "id": "experience",
+        "label": "12+ YRS EXPERIENCE",
+        "icon": "fa-solid fa-award",
+        "target": "#experience",
+        "variant": "primary"
+      },
+      {
+        "id": "sandbox",
+        "label": "INTERACTIVE SKILLS SANDBOX",
+        "icon": "fa-solid fa-wand-magic-sparkles",
+        "target": "#home",
+        "variant": "secondary"
+      }
+    ]
+  },
+  "sidebar": {
+    "avatar": "me.jpeg",
+    "socialLinks": [
+      {
+        "platform": "LinkedIn",
+        "url": "https://www.linkedin.com/in/vis6ky",
+        "icon": "fa-brands fa-linkedin-in"
+      },
+      {
+        "platform": "GitHub",
+        "url": "https://github.com/vis6ky",
+        "icon": "fa-brands fa-github"
+      },
+      {
+        "platform": "Instagram",
+        "url": "https://www.instagram.com/vis6ky",
+        "icon": "fa-brands fa-instagram"
+      }
+    ],
+    "copyright": "All Rights Reserved"
   },
   "navigation": [
     { "value": "home", "label": "Welcome" },
@@ -13,6 +58,108 @@
     { "value": "services", "label": "Services" },
     { "value": "contact", "label": "Contact" }
   ],
+  "home": {
+    "badge": "2014 – 2026 · PRODUCTION ENGINEERING",
+    "title": "Technical Skills",
+    "description": "12+ years building resilient web platforms, enterprise APIs, and cloud-native deployments. Select any technology below to inspect hands-on tenure.",
+    "categories": [
+      { "key": "All Stack", "label": "All Stack" },
+      { "key": "Frontend", "label": "Frontend" },
+      { "key": "Backend & Data", "label": "Backend & Data" },
+      { "key": "Cloud & DevOps", "label": "Cloud & DevOps" }
+    ],
+    "tenurePrefix": "Tenure:",
+    "tenureSuffix": "+ Years",
+    "milestone": {
+      "badge": "CAREER MILESTONE",
+      "number": "12+",
+      "highlight": "Years Experience",
+      "description": "Delivering full-stack web architecture, enterprise UI systems, and cloud-ready backends from concept to production since 2014.",
+      "stats": [
+        { "value": "12 Yrs", "label": "Frontend" },
+        { "value": "10 Yrs", "label": "Backend" },
+        { "value": "7 Yrs", "label": "Cloud Ops" }
+      ],
+      "inspectHint": "Click any icon to inspect skill",
+      "timelineText": "Timeline",
+      "timelineTarget": "#education"
+    },
+    "footer": {
+      "stats": [
+        { "value": "12+ YRS", "label": "Full Stack Engineering" },
+        { "value": "18+", "label": "Core Technologies" },
+        { "badge": "END-TO-END", "label": "UI · API · Cloud Delivery" }
+      ],
+      "cta": {
+        "label": "Explore Experience",
+        "target": "#experience"
+      }
+    }
+  },
+  "about": {
+    "badge": "Introduction",
+    "title": "About Me",
+    "subtitle": "Who Am I?",
+    "paragraphs": [
+      "Results-driven IT professional with over 11+ years of experience in software development, project management, and team leadership.",
+      "Proven track record of delivering high-quality solutions on time and within budget. Strong expertise in Agile methodologies, cloud technologies, and AI-driven applications."
+    ],
+    "domainSubtitle": "Infrastructure",
+    "hireMe": {
+      "title": "Looking for an Experienced Engineering Leader?",
+      "description": "Over 20+ corporate systems and cloud platforms delivered successfully worldwide.",
+      "buttonText": "Hire me",
+      "target": "#contact"
+    }
+  },
+  "educationContent": {
+    "badge": "Qualifications",
+    "title": "Academic Journey",
+    "description": "A continuous current flowing through my academic journey."
+  },
+  "experienceContent": {
+    "badge": "Timeline Tracker",
+    "title": "Professional History",
+    "description": "Click on any corporate record hub to view active location frames and milestones.",
+    "listTitle": "Office Hub Locations",
+    "drawerBadge": "Role Specifications",
+    "emptyState": "No professional history mapped inside the configuration data sheet.",
+    "tenureLabel": "Tenure",
+    "stationedLabel": "Stationed",
+    "accountabilitiesLabel": "Core Accountabilities"
+  },
+  "projectsContent": {
+    "badge": "Showcase",
+    "title": "My Work",
+    "description": "A showcase of production systems and experimental codebases.",
+    "drawerBadge": "Case Study Specs",
+    "architectureHeading": "Architecture & Overview",
+    "technologiesHeading": "Technologies Used",
+    "productionStatus": "Production Ready System",
+    "selectRowHint": "Select any row to inspect",
+    "emptyState": "No project records mapped inside the configuration data sheet."
+  },
+  "servicesContent": {
+    "badge": "Expertise",
+    "title": "What I do?",
+    "description": "Here are some of my domains of technical expertise.",
+    "emptyState": "No services records mapped inside the configuration data sheet."
+  },
+  "contactContent": {
+    "badge": "Inquiries",
+    "title": "Get in Touch",
+    "description": "Feel free to reach out for collaborations or project inquiries.",
+    "emailLabel": "Email Address",
+    "locationLabel": "Location Base",
+    "phoneLabel": "Mobile Hub",
+    "namePlaceholder": "Your Name",
+    "emailPlaceholder": "Your Email",
+    "subjectPlaceholder": "Subject",
+    "messagePlaceholder": "Message",
+    "submitButton": "Send Message",
+    "submittingButton": "Dispatching Message...",
+    "successMessage": "Message delivered directly to Vishal's inbox! 🎉"
+  },
   "data": {
     "skills": [
       { "label": "Html", "value": 8, "image": "skills/html.png" },

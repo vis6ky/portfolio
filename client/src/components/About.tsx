@@ -15,17 +15,43 @@ interface AboutProps {
             role: string;
             about: string;
         };
+        about?: {
+            badge?: string;
+            title?: string;
+            subtitle?: string;
+            paragraphs?: string[];
+            domainSubtitle?: string;
+            hireMe?: {
+                title?: string;
+                description?: string;
+                buttonText?: string;
+                target?: string;
+            };
+        };
         domain?: Card[];
     };
 }
 
 const About: React.FC<AboutProps> = ({ data }) => {
-    const profileName = data?.profile?.name || "Vishal Sharaf";
-    const aboutText = data?.profile?.about || "As a seasoned Full Stack Developer, I bring over eight years of extensive experience in the IT industry.";
+    const aboutData = data?.about;
+    const aboutText = data?.profile?.about || "As a seasoned Full Stack Developer, I bring extensive experience in the IT industry.";
 
-    const paragraphs = typeof aboutText === 'string' 
-        ? aboutText.split('\n').filter(p => p.trim() !== '') 
-        : [aboutText];
+    const paragraphs = aboutData?.paragraphs && aboutData.paragraphs.length > 0
+        ? aboutData.paragraphs
+        : (typeof aboutText === 'string' 
+            ? aboutText.split('\n').filter(p => p.trim() !== '') 
+            : [aboutText]);
+
+    const badgeText = aboutData?.badge || "Introduction";
+    const titleText = aboutData?.title || "About Me";
+    const subtitleText = aboutData?.subtitle || "Who Am I?";
+
+    const hireMe = aboutData?.hireMe || {
+        title: "Looking for an Experienced Engineering Leader?",
+        description: "Over 20+ corporate systems and cloud platforms delivered successfully worldwide.",
+        buttonText: "Hire me",
+        target: "#contact"
+    };
 
     // Helper to format image paths once without breaking during loop shifts
     const formatCardUrls = (rawCards: Card[]): Card[] => {
@@ -57,9 +83,9 @@ const About: React.FC<AboutProps> = ({ data }) => {
         <div className="container w-full max-w-6xl mx-auto px-4 pageAbout">
             {/* Header Identity Block Area */}
             <div className="title mb-10">
-                <span className="text-xs font-bold uppercase tracking-widest text-sky-500">Introduction</span>
-                <h1 className="text-4xl font-extrabold tracking-tight text-slate-900 mt-1">About Me</h1>
-                <h2 className="text-xl font-bold text-slate-700 mt-4">Who Am I?</h2>
+                <span className="text-xs font-bold uppercase tracking-widest text-sky-500">{badgeText}</span>
+                <h1 className="text-4xl font-extrabold tracking-tight text-slate-900 mt-1">{titleText}</h1>
+                <h2 className="text-xl font-bold text-slate-700 mt-4">{subtitleText}</h2>
                 <div className="text-sm text-slate-600 leading-relaxed font-medium mt-3 space-y-4 max-w-3xl">
                     {paragraphs.map((paragraph, idx) => (
                         <p key={idx}>{paragraph}</p>
@@ -86,17 +112,17 @@ const About: React.FC<AboutProps> = ({ data }) => {
             <div className="w-full mt-16 p-8 rounded-2xl border border-amber-200 bg-amber-50/50 backdrop-blur-sm flex flex-col sm:flex-row items-center justify-between gap-6 shadow-sm">
                 <div>
                     <h3 className="text-xl font-extrabold text-amber-900 tracking-tight">
-                        Looking for an Experienced Engineering Leader?
+                        {hireMe.title}
                     </h3>
                     <p className="text-sm text-amber-800 font-medium mt-1">
-                        Over 20+ corporate systems and cloud platforms delivered successfully worldwide.
+                        {hireMe.description}
                     </p>
                 </div>
                 <a 
-                    href="#contact" 
+                    href={hireMe.target || "#contact"} 
                     className="px-6 py-3 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-sm rounded-xl transition-all duration-200 shadow-md shadow-amber-500/10 active:scale-[0.985] text-center whitespace-nowrap"
                 >
-                    Hire me
+                    {hireMe.buttonText || "Hire me"}
                 </a>
             </div>
         </div>

@@ -11,12 +11,24 @@ interface ServiceItem {
 interface ServicesProps {
     data?: {
         services?: ServiceItem[];
+        servicesContent?: {
+            badge?: string;
+            title?: string;
+            description?: string;
+            emptyState?: string;
+        };
     };
 }
 
 const Services: React.FC<ServicesProps> = ({ data }) => {
     // Read directly from your top-level JSON file parameter stream
     const servicesData = data?.services || [];
+    const servContent = data?.servicesContent;
+
+    const badgeText = servContent?.badge || "Expertise";
+    const titleText = servContent?.title || "What I do?";
+    const descriptionText = servContent?.description || "Here are some of my domains of technical expertise.";
+    const emptyStateText = servContent?.emptyState || "No services records mapped inside the configuration data sheet.";
     
     // Default the starting centered index item card layout matrix view
     const [active, setActive] = useState<number>(3);
@@ -50,7 +62,7 @@ const Services: React.FC<ServicesProps> = ({ data }) => {
     if (servicesData.length === 0) {
         return (
             <div className="w-full text-center text-slate-400 py-12 border border-dashed border-slate-200 rounded-2xl bg-slate-50/50">
-                No services records mapped inside the configuration data sheet.
+                {emptyStateText}
             </div>
         );
     }
@@ -59,9 +71,9 @@ const Services: React.FC<ServicesProps> = ({ data }) => {
         <div className="container w-full mx-auto px-4">
             {/* Header Block Section — Upgraded to high-contrast slate-900 typography */}
             <div className="title mb-16">
-                <span className="text-xs font-bold uppercase tracking-widest text-sky-500">Expertise</span>
-                <h1 className="text-4xl font-extrabold tracking-tight text-slate-900 mt-1">What I do?</h1>
-                <p className="text-sm text-slate-500 font-medium mt-1.5">Here are some of my domains of technical expertise.</p>
+                <span className="text-xs font-bold uppercase tracking-widest text-sky-500">{badgeText}</span>
+                <h1 className="text-4xl font-extrabold tracking-tight text-slate-900 mt-1">{titleText}</h1>
+                <p className="text-sm text-slate-500 font-medium mt-1.5">{descriptionText}</p>
             </div>
 
             {/* 3D Dimensional Slider Track Container Layout Frame */}

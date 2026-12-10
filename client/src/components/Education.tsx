@@ -16,6 +16,11 @@ interface IEducation {
 interface EducationProps {
   data?: {
     education?: IEducation[];
+    educationContent?: {
+      badge?: string;
+      title?: string;
+      description?: string;
+    };
   };
 }
 
@@ -27,6 +32,10 @@ interface TimelineGeometry {
 
 const Education: React.FC<EducationProps> = ({ data }) => {
   const academicHistory = data?.education || [];
+  const eduContent = data?.educationContent;
+  const badgeText = eduContent?.badge || "Qualifications";
+  const titleText = eduContent?.title || "Academic Journey";
+  const descriptionText = eduContent?.description || "A continuous current flowing through my academic journey.";
 
   const containerRef = useRef<HTMLDivElement>(null);
   const spineRef = useRef<HTMLDivElement>(null);
@@ -439,7 +448,7 @@ const buildTimelinePath = useCallback(() => {
                             uppercase
                         "
           >
-            Qualifications
+            {badgeText}
           </span>
 
           <h2
@@ -450,7 +459,7 @@ const buildTimelinePath = useCallback(() => {
                             mt-2
                         "
           >
-            Academic Journey
+            {titleText}
           </h2>
 
           <p
@@ -461,7 +470,7 @@ const buildTimelinePath = useCallback(() => {
                             font-medium
                         "
           >
-            A continuous current flowing through my academic journey.
+            {descriptionText}
           </p>
         </div>
 

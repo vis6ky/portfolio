@@ -13,12 +13,34 @@ interface IExperience {
 interface ExperienceProps {
     data?: {
         experience?: IExperience[];
+        experienceContent?: {
+            badge?: string;
+            title?: string;
+            description?: string;
+            listTitle?: string;
+            drawerBadge?: string;
+            emptyState?: string;
+            tenureLabel?: string;
+            stationedLabel?: string;
+            accountabilitiesLabel?: string;
+        };
     };
 }
 
 const Experience: React.FC<ExperienceProps> = ({ data }) => {
     // Safely extract the experience array from your standardized data pipeline structure
     const history = data?.experience || [];
+    const expContent = data?.experienceContent;
+
+    const badgeText = expContent?.badge || "Timeline Tracker";
+    const titleText = expContent?.title || "Professional History";
+    const descriptionText = expContent?.description || "Click on any corporate record hub to view active location frames and milestones.";
+    const listTitle = expContent?.listTitle || "Office Hub Locations";
+    const drawerBadge = expContent?.drawerBadge || "Role Specifications";
+    const emptyStateText = expContent?.emptyState || "No professional history mapped inside the configuration data sheet.";
+    const tenureLabel = expContent?.tenureLabel || "Tenure";
+    const stationedLabel = expContent?.stationedLabel || "Stationed";
+    const accountabilitiesLabel = expContent?.accountabilitiesLabel || "Core Accountabilities";
     
     // Core interaction states for map tracking and drawer transitions
     const [selectedJob, setSelectedJob] = useState<IExperience | null>(null);
@@ -40,7 +62,7 @@ const Experience: React.FC<ExperienceProps> = ({ data }) => {
     if (history.length === 0) {
         return (
             <div className="w-full text-center text-slate-400 py-12 border border-dashed border-slate-200 rounded-2xl bg-slate-50/50">
-                No professional history mapped inside the configuration data sheet.
+                {emptyStateText}
             </div>
         );
     }
@@ -49,9 +71,9 @@ const Experience: React.FC<ExperienceProps> = ({ data }) => {
         <div className="w-full mx-auto px-4 relative">
             {/* Header Content Section Title */}
             <div className="title mb-8">
-                <span className="text-xs font-bold uppercase tracking-widest text-sky-500">Timeline Tracker</span>
-                <h2 className="text-3xl font-extrabold text-slate-900 tracking-tight mt-1">Professional History</h2>
-                <p className="text-sm text-slate-500 font-medium mt-1">Click on any corporate record hub to view active location frames and milestones.</p>
+                <span className="text-xs font-bold uppercase tracking-widest text-sky-500">{badgeText}</span>
+                <h2 className="text-3xl font-extrabold text-slate-900 tracking-tight mt-1">{titleText}</h2>
+                <p className="text-sm text-slate-500 font-medium mt-1">{descriptionText}</p>
             </div>
 
             {/* Main Integrated Viewport Workspace Container Frame Grid */}
@@ -60,7 +82,7 @@ const Experience: React.FC<ExperienceProps> = ({ data }) => {
                 {/* 1. LEFT COLUMN BAR: Interactive Corporate Hub Office Items List Selector */}
                 <div className="w-full md:w-80 border-b md:border-b-0 md:border-r border-slate-200 bg-white h-64 md:h-full flex flex-col z-10 flex-shrink-0">
                     <div className="p-4 border-b border-slate-100 bg-slate-50/50">
-                        <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Office Hub Locations</span>
+                        <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">{listTitle}</span>
                     </div>
                     <div className="flex-1 overflow-y-auto p-3 space-y-2 scrollbar-thin">
                         {history.map((job, index) => {
@@ -141,7 +163,7 @@ const Experience: React.FC<ExperienceProps> = ({ data }) => {
                             <div className="p-6 border-b border-slate-100 flex items-start justify-between bg-slate-50/50">
                                 <div className="flex-1 pr-4">
                                     <span className="text-[10px] font-bold uppercase tracking-widest text-sky-500 bg-sky-50 border border-sky-100 px-2.5 py-0.5 rounded-md">
-                                        Role Specifications
+                                        {drawerBadge}
                                     </span>
                                     <h3 className="text-xl font-extrabold text-slate-900 tracking-tight mt-3">
                                         {selectedJob.company}
@@ -165,11 +187,11 @@ const Experience: React.FC<ExperienceProps> = ({ data }) => {
                             {/* Scrollable Work Details Description Accomplishments Listing */}
                             <div className="flex-1 overflow-y-auto p-6 space-y-6 scrollbar-thin">
                                 <div className="flex flex-col gap-2 text-xs text-slate-400 font-medium border-b border-slate-100 pb-4">
-                                    Tenure: {selectedJob.period}
+                                    {tenureLabel}: {selectedJob.period}
                                     <br />
-                                    Stationed: {selectedJob.location}
+                                    {stationedLabel}: {selectedJob.location}
                                     <br />
-                                    Core Accountabilities:
+                                    {accountabilitiesLabel}:
                                     <ul className="list-disc list-inside">
                                         {selectedJob.role.map((bullet, idx) => (
                                             <li key={idx}>{bullet}</li>
